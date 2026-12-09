@@ -1,0 +1,97 @@
+{
+  "name": "xr-qc-workstation",
+  "productName": "XR QC Workstation",
+  "version": "1.6.2",
+  "description": "ระบบตรวจสอบคุณภาพเครื่องเอกซเรย์ระบบดิจิทัล (DR) ตามมาตรฐานกรมวิทยาศาสตร์การแพทย์ พร้อม DICOM Viewer",
+  "author": "XR QC",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64",
+    "dist:dir": "electron-builder --win --dir --x64",
+    "release": "electron-builder --win nsis portable --x64 --publish always"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "th.xrqc.workstation",
+    "productName": "XR QC Workstation",
+    "copyright": "XR QC",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.js",
+      "src/**/*",
+      "build/icon.png"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "dcm",
+          "dicom"
+        ],
+        "name": "DICOM Image",
+        "description": "DICOM Image",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "XR QC",
+      "language": "1054",
+      "artifactName": "XR-QC-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "XR-QC-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.medical",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Science"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "YOUR_GITHUB_USERNAME",
+        "repo": "xr-qc-workstation"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  }
+}

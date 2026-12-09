@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XR QC Workstation</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ไอคอน -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+<symbol id="i-wl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+<symbol id="i-pan" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></symbol>
+<symbol id="i-len" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+<symbol id="i-ang" viewBox="0 0 24 24"><path d="M4 20h16M4 20L16 5"/><path d="M11 20a7 7 0 0 0-2.2-5"/></symbol>
+<symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></symbol>
+<symbol id="i-ell" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6"/></symbol>
+<symbol id="i-probe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
+<symbol id="i-qc" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 14l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-inv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6z" fill="currentColor"/></symbol>
+<symbol id="i-rotl" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/></symbol>
+<symbol id="i-rotr" viewBox="0 0 24 24"><path d="M20 4v6h-6"/><path d="M19.5 10A8 8 0 1 0 18 17"/></symbol>
+<symbol id="i-fliph" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="3 2"/><path d="M8 7L3 12l5 5z"/><path d="M16 7l5 5-5 5z"/></symbol>
+<symbol id="i-flipv" viewBox="0 0 24 24"><g transform="rotate(90 12 12)"><path d="M12 3v18" stroke-dasharray="3 2"/><path d="M8 7L3 12l5 5z"/><path d="M16 7l5 5-5 5z"/></g></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-11" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 9v6M7.5 10.5L9 9M15 9v6M13.5 10.5L15 9"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-sel" viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.5L9 19z"/></symbol>
+<symbol id="i-prof" viewBox="0 0 24 24"><path d="M3 18l4-7 4 4 4-9 6 8"/><path d="M3 21h18"/></symbol>
+<symbol id="i-poly" viewBox="0 0 24 24"><path d="M5 8l8-4 7 6-3 9-10-1z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 000 10"/></symbol>
+<symbol id="i-l1" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></symbol>
+<symbol id="i-l12" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></symbol>
+<symbol id="i-l21" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="8" rx="1"/><rect x="4" y="13" width="16" height="8" rx="1"/></symbol>
+<symbol id="i-l22" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/></symbol>
+<symbol id="i-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 14h2a1.5 1.5 0 0 0 0-3H9v6M14 17v-6h2M14 14h2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h6"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/></symbol>
+</defs></svg>
+
+<div id="app">
+ <!-- ส่วนหัว -->
+ <header id="top">
+  <div class="logo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M19 9h10v10h10v10H29v10H19V29H9V19h10z" fill="#fff"/><circle cx="37" cy="37" r="8.5" fill="#16a34a" stroke="#fff" stroke-width="2.2"/><path d="M33 37l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ttl"><h1>XR QC Workstation <span id="verTag"></span></h1><p>ตรวจสอบคุณภาพเครื่องเอกซเรย์ระบบดิจิทัล (DR) · มาตรฐานกรมวิทยาศาสตร์การแพทย์ · พร้อม DICOM Viewer</p></div>
+  <svg class="ecg" viewBox="0 0 320 40" preserveAspectRatio="none"><polyline points="0,22 60,22 72,22 80,8 88,36 96,14 104,22 170,22 182,22 190,6 198,38 206,16 214,22 320,22"/></svg>
+  <div class="hbtns">
+   <button class="hb" id="btnOpen"><svg class="ic"><use href="#i-open"/></svg>เปิดภาพ</button>
+   <button class="hb" id="sSave"><svg class="ic"><use href="#i-save"/></svg>บันทึกเซสชัน</button>
+   <button class="hb" id="sLoad"><svg class="ic"><use href="#i-open"/></svg>เปิดเซสชัน</button>
+   <button class="hb warn" id="sNew"><svg class="ic"><use href="#i-new"/></svg>เริ่มรอบตรวจใหม่</button>
+  </div>
+ </header>
+ <div id="sum"></div>
+
+ <div id="main">
+  <!-- แถบเมนูซ้าย -->
+  <nav id="rail">
+   <button id="b1" class="on"><svg class="ic"><use href="#i-img"/></svg><b>1</b><span>วัดจากภาพ<br><small>Viewer</small></span></button>
+   <button id="b3"><svg class="ic"><use href="#i-calc"/></svg><b>2</b><span>คำนวณ<br><small>+ ภาพประกอบ</small></span></button>
+   <button id="b2"><svg class="ic"><use href="#i-report"/></svg><b>3</b><span>รายงานผล<br><small>พิมพ์ / PDF</small></span></button>
+   <button id="b4"><svg class="ic"><use href="#i-book"/></svg><b>4</b><span>คู่มือ SOP<br><small>ขั้นตอนตรวจ</small></span></button>
+   <div class="railfoot">ข้อมูลทั้งหมดประมวลผลในเครื่อง<br>ไม่ส่งออกอินเทอร์เน็ต</div>
+  </nav>
+
+  <section id="content">
+   <!-- ===== 1) Viewer + วัดค่า ===== -->
+   <div class="pane on" id="tabMeasure">
+    <aside id="thumbs">
+     <div class="ph"><svg class="ic"><use href="#i-img"/></svg>ภาพที่เปิด</div>
+     <div id="thumbList"></div>
+     <button class="btn teal" id="btnOpen2"><svg class="ic"><use href="#i-plus"/></svg>เพิ่มภาพ</button>
+    </aside>
+
+    <section id="viewer">
+     <div id="toolbar">
+      <div class="tg c1"><button data-tool="wl" title="ปรับความสว่าง/คอนทราสต์ – W (ลากเมาส์ซ้าย/ขวา = ความกว้าง, ขึ้น/ลง = จุดกลาง) · คลิกขวาลากได้ทุกเครื่องมือ"><svg class="ic"><use href="#i-wl"/></svg><u>W/L</u></button>
+       <button data-tool="pan" title="เลื่อนภาพ – P (ปุ่มกลางเมาส์ลากได้ทุกเครื่องมือ)"><svg class="ic"><use href="#i-pan"/></svg><u>เลื่อน</u></button>
+       <button data-tool="zoom" title="ซูม – Z (ล้อเมาส์ซูมได้ทุกเครื่องมือ)"><svg class="ic"><use href="#i-zoom"/></svg><u>ซูม</u></button></div>
+      <div class="tg c2"><button data-tool="sel" title="เลือก/ย้าย/แก้ไขการวัด – V (ลากจุดจับเพื่อปรับ, Delete ลบ)"><svg class="ic"><use href="#i-sel"/></svg><u>เลือก</u></button>
+       <button data-tool="len" title="วัดระยะ – L"><svg class="ic"><use href="#i-len"/></svg><u>ระยะ</u></button>
+       <button data-tool="ang" title="วัดมุม – A (คลิก 3 จุด)"><svg class="ic"><use href="#i-ang"/></svg><u>มุม</u></button>
+       <button data-tool="rect" title="ROI สี่เหลี่ยม – R"><svg class="ic"><use href="#i-rect"/></svg><u>ROI □</u></button>
+       <button data-tool="ell" title="ROI วงรี – E"><svg class="ic"><use href="#i-ell"/></svg><u>ROI ◯</u></button>
+       <button data-tool="poly" title="ROI หลายเหลี่ยม – G (คลิกทีละจุด, ดับเบิลคลิก/Enter = จบ)"><svg class="ic"><use href="#i-poly"/></svg><u>ROI ⬠</u></button>
+       <button data-tool="prof" title="โปรไฟล์ความเข้ม – F (ลากเส้นแล้วดูกราฟค่าพิกเซลตามแนวเส้น)"><svg class="ic"><use href="#i-prof"/></svg><u>โปรไฟล์</u></button>
+       <button data-tool="pt" title="อ่านค่าพิกเซล – T"><svg class="ic"><use href="#i-probe"/></svg><u>จุด</u></button>
+       <button data-tool="txt" title="พิมพ์ข้อความบนภาพ (เช่น 5 µGy) – X"><svg class="ic"><use href="#i-text"/></svg><u>ข้อความ</u></button></div>
+      <div class="tg c3"><button data-tool="qc" title="เครื่องมือ QC – Q (ลากกรอบ CNR / ลากเส้น Dimensions)"><svg class="ic"><use href="#i-qc"/></svg><u>QC</u></button></div>
+      <div class="tg c4">
+       <button data-act="aiwl" title="AI ปรับ W/L ให้อัตโนมัติ – Y"><svg class="ic"><use href="#i-wl"/></svg><u>AI ปรับภาพ</u></button>
+       <button data-act="invert" title="กลับขาว-ดำ – I"><svg class="ic"><use href="#i-inv"/></svg><u>กลับสี</u></button>
+       <button data-act="rotl" title="หมุนซ้าย 90°"><svg class="ic"><use href="#i-rotl"/></svg></button>
+       <button data-act="rotr" title="หมุนขวา 90°"><svg class="ic"><use href="#i-rotr"/></svg></button>
+       <button data-act="fliph" title="กลับซ้าย-ขวา"><svg class="ic"><use href="#i-fliph"/></svg></button>
+       <button data-act="flipv" title="กลับบน-ล่าง"><svg class="ic"><use href="#i-flipv"/></svg></button></div>
+      <div class="tg c5">
+       <button data-act="zin" title="ซูมเข้า (+)"><svg class="ic"><use href="#i-zin"/></svg></button>
+       <button data-act="zout" title="ซูมออก (−)"><svg class="ic"><use href="#i-zout"/></svg></button>
+       <button data-act="fit" title="พอดีหน้าจอ – 0"><svg class="ic"><use href="#i-fit"/></svg><u>พอดี</u></button>
+       <button data-act="actual" title="ขนาดจริง 100% – 1"><svg class="ic"><use href="#i-11"/></svg><u>1:1</u></button></div>
+      <div class="tg c7" id="layGrp">
+       <button data-lay="1" class="on" title="ช่องเดียว"><svg class="ic"><use href="#i-l1"/></svg></button>
+       <button data-lay="1x2" title="2 ช่อง ซ้าย-ขวา"><svg class="ic"><use href="#i-l12"/></svg></button>
+       <button data-lay="2x1" title="2 ช่อง บน-ล่าง"><svg class="ic"><use href="#i-l21"/></svg></button>
+       <button data-lay="2x2" title="4 ช่อง"><svg class="ic"><use href="#i-l22"/></svg></button>
+       <button data-act="link" id="bLink" title="เชื่อมช่อง: ซูม/เลื่อน/W-L เปลี่ยนพร้อมกัน"><svg class="ic"><use href="#i-link"/></svg><u>เชื่อม</u></button></div>
+      <div class="tg c6">
+       <button data-act="ovl" id="bOvl" class="on" title="แสดง/ซ่อนข้อมูลบนมุมภาพ"><svg class="ic"><use href="#i-eye"/></svg><u>ข้อมูล</u></button>
+       <button data-act="undo" title="ย้อนกลับ – Ctrl+Z"><svg class="ic"><use href="#i-undo"/></svg></button>
+       <button data-act="redo" title="ทำซ้ำ – Ctrl+Y"><svg class="ic"><use href="#i-redo"/></svg></button>
+       <button data-act="clear" title="ลบการวัดทั้งหมดบนภาพนี้ (Delete = ลบอันล่าสุด)"><svg class="ic"><use href="#i-trash"/></svg><u>ลบวัด</u></button></div>
+     </div>
+
+     <div id="wlBar">
+      <b class="wlt">W/L</b>
+      <button class="btn sm teal" id="wbAI" title="AI เลือก WW/WL ให้ตามชนิดภาพ – Y">AI ปรับให้เลย</button>
+      <select id="wbMode" class="ns" title="โหมดของ AI"><option value="auto">อัตโนมัติ</option><option value="overview">ภาพรวม</option><option value="detail">เน้นรายละเอียด</option><option value="artifact">เน้นความผิดปกติ</option></select>
+      <label>WW <input type="range" id="wbWWr" class="ns" step="any"><input type="number" id="wbWW" class="ns" step="any"></label>
+      <label>WL <input type="range" id="wbWLr" class="ns" step="any"><input type="number" id="wbWL" class="ns" step="any"></label>
+      <button class="btn sm" id="wbUndo" title="คืนค่าก่อน AI ปรับ">คืนค่า</button>
+      <span id="wbWhy"></span>
+     </div>
+     <div id="stage" class="empty">
+      <div id="panes"><div class="vp on" data-p="0"><canvas id="cv"></canvas><div class="pcap"></div></div></div>
+      <div class="ov tl hide-able" id="ovTL"></div><div class="ov tr" id="ovTR"></div><div class="ov bl" id="ovBL"></div><div id="scaleBar"><i></i><span></span></div><div class="ov br" id="ovBR"><div id="ovBRs"></div><div id="ovCur"></div></div>
+      <div id="drop">
+       <svg viewBox="0 0 120 120" class="art"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+        <rect x="14" y="14" width="92" height="92" rx="18" fill="#0b2e4f" stroke="url(#g2)" stroke-width="3"/>
+        <path d="M52 30h16v22h22v16H68v22H52V68H30V52h22z" fill="url(#g2)" opacity=".9"/><circle cx="60" cy="60" r="34" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3 5"/></svg>
+       <h2>ลากไฟล์ภาพมาวางที่นี่</h2>
+       <p>หรือคลิกเพื่อเลือกไฟล์ · รองรับ DICOM (ไม่บีบอัด, RLE, JPEG, JPEG Lossless) และ PNG / JPG / BMP<br>โหมด STP เลือกได้หลายไฟล์พร้อมกัน · ดับเบิลคลิกไฟล์ .dcm จาก Windows ก็เปิดในแอพนี้ได้</p>
+       <span class="btn teal big">เปิดภาพ DICOM</span>
+      </div>
+      <div id="spin"><i></i>กำลังอ่านภาพ…</div>
+     </div>
+     <div id="statusbar"><span id="stPos">x: –  y: –</span><span id="stVal">PV: –</span><span id="toolHint"></span><span class="sp"></span><span id="stView"></span></div>
+    </section>
+
+    <aside id="side">
+     <div class="stabs"><button data-stab="qc" class="on">QC วัดค่า</button><button data-stab="wl">W/L · สี</button><button data-stab="tags">DICOM</button><button data-stab="ann">การวัด</button><button data-stab="ai">AI ตรวจ</button></div>
+
+     <!-- QC -->
+     <div class="spane on" id="sp-qc">
+      <div class="box b-teal"><h4>ประเภทภาพที่วัด</h4>
+       <select id="mode">
+        <option value="unif">Uniformity + SNR Uniformity (ROI 5 จุด)</option>
+        <option value="dark">Dark Noise (ROI 80% กลางภาพ)</option>
+        <option value="stp">STP (ROI กลางภาพ 2×2 cm)</option>
+        <option value="cnr">CNR (ลากกรอบ วัตถุ + พื้นหลัง)</option>
+        <option value="dim">Accuracy of dimensions (ลากเส้น / คลิก 2 จุด)</option></select>
+       <label class="inl">ขนาดพิกเซล (mm) <input id="ps" type="number" step="0.001" min="0" placeholder="อัตโนมัติ"></label>
+       <label class="inl">สูตร SD <select id="sdMode"><option value="sample">ตัวอย่าง (หาร n−1) – ค่าตั้งต้น</option><option value="pop">ประชากร (หาร n)</option></select></label>
+       <button class="btn sm" id="sopGo" style="margin-top:8px">ดูขั้นตอน SOP ของรายการนี้</button>
+       <div id="hint"></div>
+       <div id="cnrBox" style="display:none"><button class="btn teal" id="cnrAuto" title="ให้แอพหาวัตถุและวางกรอบวัตถุ/พื้นหลังให้เอง">ตรวจหาวัตถุอัตโนมัติ</button> <label class="inl">กำลังลากกรอบ <select id="cnrT"><option value="obj">วัตถุ (Object, สีแดง)</option><option value="bg">พื้นหลัง (Background, สีฟ้า)</option></select></label></div>
+       <div id="dimBox" style="display:none"><label class="inl">ระยะจริง (mm) <input id="dm2m" type="number" step="any"></label></div>
+       <div id="info"><small>ยังไม่ได้เลือกภาพ</small></div>
+      </div>
+      <div class="box b-blue"><h4>ค่าที่วัดได้ (ROI)</h4>
+       <table class="dt"><thead><tr><th>ตำแหน่ง</th><th>Mean (PV)</th><th>SD (PVSD)</th><th>Median</th><th>Min</th><th>Max</th><th>SNR</th></tr></thead><tbody id="tb"></tbody></table>
+       <div id="res"></div></div>
+      <div class="box b-green"><h4>ผลตัดสินรายการนี้</h4><div id="mv_v"></div></div>
+      <div class="viz" id="mviz"></div>
+      <div class="btnrow"><button class="btn teal" id="addstp" style="display:none">ใส่ค่า PV ในตาราง STP</button><button class="btn" id="csv">บันทึก CSV</button><button class="btn" id="copyTb" title="คัดลอกเป็นตาราง วางใน Excel ได้">คัดลอกตาราง</button><button class="btn" id="png">บันทึกภาพ PNG</button></div>
+     </div>
+
+     <!-- W/L -->
+     <div class="spane" id="sp-wl">
+      <div class="box b-teal"><h4>AI ปรับภาพให้ (W/L อัตโนมัติ)</h4>
+       <div class="presets"><button class="btn sm teal" id="wlAuto" title="AI เลือก W/L ตามชนิดภาพ">AI ปรับให้เลย</button><button class="btn sm" data-aiwl="overview">ภาพรวม</button><button class="btn sm" data-aiwl="detail">เน้นรายละเอียด</button><button class="btn sm" data-aiwl="artifact">เน้นความผิดปกติ</button></div>
+       <div class="presets" style="margin-top:6px"><button class="btn sm" id="wlAll">ปรับทุกภาพ</button><button class="btn sm" id="wlUndo">คืนค่าก่อนปรับ</button></div>
+       <label class="chk"><input type="checkbox" id="wlOpenChk" class="ns" checked> ให้ AI ปรับอัตโนมัติทุกครั้งที่เปิดภาพ</label>
+       <label class="chk"><input type="checkbox" id="wlAiChk" class="ns" checked> หลัง "AI ตรวจ" พบความผิดปกติ ให้ปรับภาพเน้นความผิดปกติ</label>
+       <div id="wlWhy" style="font-size:12px;color:#456;margin-top:6px;line-height:1.5">ปรับเองได้เสมอ: ลากเมาส์ในโหมด W/L, พิมพ์ค่าด้านล่าง หรือคลิกฮิสโตแกรม<br>ค่าที่ AI เลือกมาจากการวิเคราะห์ภาพนั้น ไม่ใช่ค่ามาตรฐานของกรมวิทยาศาสตร์การแพทย์</div></div>
+      <div class="box b-violet"><h4>ฮิสโตแกรมและหน้าต่าง (Window / Level)</h4>
+       <canvas id="hist"></canvas>
+       <div class="two"><label>Center (C) <input id="wcI" type="number" step="any" class="ns"></label><label>Width (W) <input id="wwI" type="number" step="any" class="ns"></label></div>
+       <div class="presets"><button class="btn sm" data-wl="auto">อัตโนมัติ 1–99%</button><button class="btn sm" data-wl="wide">กว้าง 0.1–99.9%</button><button class="btn sm" data-wl="full">เต็มช่วง Min–Max</button><button class="btn sm" data-wl="dicom">ตามไฟล์ DICOM</button></div>
+      </div>
+      <div class="box b-amber"><h4>สีของภาพ (Color map)</h4>
+       <select id="lutSel" class="ns"></select>
+       <label class="chk"><input type="checkbox" id="invChk" class="ns"> กลับขาว-ดำ (Invert)</label>
+       <label class="chk"><input type="checkbox" id="anonChk" class="ns"> ซ่อนชื่อ/HN ผู้ป่วยบนภาพ</label></div>
+      <div class="box b-teal"><h4>ปุ่มลัด</h4><div class="keys"><kbd>W</kbd> W/L <kbd>P</kbd> เลื่อน <kbd>Z</kbd> ซูม <kbd>L</kbd> ระยะ <kbd>A</kbd> มุม <kbd>R</kbd> ROI□ <kbd>E</kbd> ROI◯ <kbd>T</kbd> จุด <kbd>Q</kbd> QC <kbd>Y</kbd> AI ปรับภาพ <kbd>I</kbd> กลับสี <kbd>0</kbd> พอดี <kbd>1</kbd> 100% <kbd>Del</kbd> ลบวัดล่าสุด <kbd>Shift+↑↓</kbd> สลับภาพ<br>ล้อเมาส์ = ซูม · คลิกขวาลาก = W/L · ปุ่มกลางลาก = เลื่อน · ดับเบิลคลิก = พอดีหน้าจอ</div></div>
+     </div>
+
+     <!-- Tags -->
+     <div class="spane" id="sp-tags">
+      <input id="tagQ" class="ns tagq" placeholder="ค้นหาแท็ก เช่น kVp, Exposure, 0018…">
+      <div class="tagwrap"><table id="tagT" class="dt tags"></table></div>
+     </div>
+
+     <!-- Annotations -->
+     <div class="spane" id="sp-ai">
+      <div class="box b-violet"><h4>ผู้ช่วย AI ตรวจความผิดปกติ</h4>
+       <small class="mut">วิเคราะห์ภาพ + กฎตามเกณฑ์ SOP (อธิบายเหตุผลได้ทุกข้อ) เป็นตัวช่วยคัดกรองเบื้องต้น ผู้ตรวจต้องยืนยันผลเสมอ</small>
+       <div class="aibar"><label>ชนิดภาพ <select id="aiKind"><option value="auto">อัตโนมัติ</option><option value="flat">สม่ำเสมอ (flat field)</option><option value="dark">ภาพมืด (dark)</option><option value="structured">มีวัตถุ/phantom</option></select></label></div>
+       <div class="expbtns"><button class="btn sm" id="aiRun">ตรวจภาพนี้</button><button class="btn sm" id="aiAll">ตรวจทุกภาพ + เทียบ SOP/Baseline</button><button class="btn sm" id="aiClear">ล้างกรอบ</button></div>
+       <div id="aiVerdict"></div><div id="aiList"></div></div>
+      <details class="box b-slate"><summary>ปรับค่าเกณฑ์ของ AI (ค่าที่ SOP ไม่ได้กำหนด)</summary>
+       <div class="aiset" id="aiSet"></div>
+       <button class="btn sm" id="aiReset">คืนค่าตั้งต้น</button>
+       <small class="mut">เกณฑ์ของ SOP (Uniformity ±10%, EI CV &lt; 10% ฯลฯ) ใช้ตามเอกสารเสมอ · ค่าอื่นเป็นค่าตั้งต้นของผู้พัฒนา ควรทดลองกับภาพจริงของศูนย์ฯ แล้วปรับ</small></details>
+     </div>
+     <div class="spane" id="sp-ann">
+      <div class="box b-amber"><h4>การวัดบนภาพนี้ <button class="btn sm" id="annCsv" title="ส่งออกการวัดทั้งหมดของภาพนี้ (พิกัด ROI + ค่าสถิติ) เพื่อเทียบกับโปรแกรมอื่น">CSV</button> <button class="btn sm" id="annClear">ลบทั้งหมด</button></h4><div id="annList"></div><div id="profBox"><canvas id="profCv"></canvas><div class="row"><span id="profInfo"></span><button class="btn sm" id="profCsv">CSV โปรไฟล์</button></div></div></div>
+     <div class="box b-teal"><h4>ส่งออก / แชร์</h4>
+       <div class="expbtns"><button class="btn sm" id="expCopy" title="คัดลอกภาพพร้อมการวัดไปวางใน Word/PowerPoint/แชท">คัดลอกภาพ</button>
+        <button class="btn sm" id="expPng" title="บันทึกภาพ PNG พร้อมการวัด">บันทึก PNG</button>
+        <button class="btn sm" id="expAllCsv" title="CSV การวัดของทุกภาพที่เปิดอยู่รวมไฟล์เดียว">CSV ทุกภาพ</button>
+        <button class="btn sm" id="expZip" title="ไฟล์ ZIP: ภาพ PNG พร้อมการวัดทุกภาพ + CSV">ZIP ทุกภาพ</button>
+        <button class="btn sm" id="expAnon" title="บันทึกสำเนา DICOM ที่ลบชื่อ/HN/วันเกิด/ผู้ตรวจ/ชื่อสถาบัน (ภาพไม่เปลี่ยน)">DICOM ปกปิดชื่อ</button></div>
+       <small class="mut">DICOM ปกปิดชื่อ: ล้างชื่อ HN วันเกิด แพทย์ ผู้ปฏิบัติงาน สถาบัน และแท็กส่วนตัว – ไม่ได้ลบข้อความที่ฝังในพิกเซลภาพ</small></div>
+     
+     </div>
+    </aside>
+   </div>
+
+   <!-- ===== 2) คำนวณ ===== -->
+   <div class="pane" id="tabCalc"><div class="cards">
+    <div class="card k1"><h3><i>1</i>DAK ที่แผ่นรับภาพ (สมการ 1)</h3><small>I₁/I₂ = (d₂/d₁)² → DAK ที่ detector = DAK ที่หัววัด × (d₁/d₂)²</small>
+     <div class="fl"><label>DAK หัววัด (µGy) <input id="dc1"></label><label>ระยะหัววัด (cm) <input id="dc2" value="127"></label><label>ระยะ detector (cm) <input id="dc3" value="180"></label></div><div id="dcR"></div><div class="viz" id="vzDAK"></div></div>
+    <div class="card k2"><h3><i>2</i>EI Calibration (สมการ 2, 3)</h3><small>EI<sub>C</sub> = C₀ × DAK, C₀ = 100 µGy⁻¹ · %Error = (EI<sub>C</sub> − EI<sub>M</sub>)/EI<sub>C</sub> × 100 · เกณฑ์ ±20%</small><table id="eiT"></table><div id="eiR"></div><div class="v" data-ids="2"></div><div class="viz" id="vzEI"></div></div>
+    <div class="card k3"><h3><i>3</i>EI repeatability (สมการ 4–6)</h3><small>%CV = SD/x̄ × 100, SD = √(Σ(xᵢ−x̄)²/n) · เกณฑ์ CV &lt; 10% · ใส่ค่า EI ที่อ่านได้ (ทำซ้ำ 3 ครั้ง)</small><div id="rpT"></div><div id="rpR"></div><div class="v" data-ids="3"></div><div class="viz" id="vzRP"></div></div>
+    <div class="card k4"><h3><i>4</i>STP (สมการ 7, 8)</h3><small>PV<sub>lin</sub> = a + bK · เกณฑ์ R² &gt; 0.98 · ใส่ DAK และ PV (พิมพ์เอง / จากปุ่มในแท็บภาพ / เลือกหลายไฟล์ในโหมด STP)</small><table id="stT"></table><div id="stR"></div><div class="v" data-ids="4"></div><div class="viz" id="vzST"></div></div>
+    <div class="card k5"><h3><i>7</i>CNR (สมการ 12)</h3><small>CNR<sub>n</sub> = (PV<sub>n</sub> − PV<sub>back</sub>) / PVSD<sub>back</sub> · baseline ±10% · หรือวัดจากภาพในโหมด CNR</small>
+     <div class="fl"><label>PV<sub>n</sub> <input id="cn1"></label><label>PV<sub>back</sub> <input id="cn2"></label><label>PVSD<sub>back</sub> <input id="cn3"></label></div><div id="cnR"></div><div class="v" data-ids="7"></div><div class="viz" id="vzCN"></div></div>
+    <div class="card k6"><h3><i>8</i>Limiting spatial resolution (ตารางที่ 4)</h3><small>เลือกกลุ่ม (Group) ที่เห็นแยกได้ หรือคลิกที่รูป · ต้องไม่น้อยกว่า baseline</small><label>Group <select id="rsG"></select></label><div id="rsR"></div><div class="v" data-ids="8"></div><div class="viz" id="vzRS"></div></div>
+    <div class="card k7"><h3><i>9</i>Low contrast detectability</h3><small>เลือกรายละเอียด 11.0 mm ลำดับสุดท้ายที่มองเห็น หรือคลิกที่รูป · ต้องไม่แย่กว่า baseline</small><label>Detail # <select id="lcG"></select></label><div id="lcR"></div><div class="v" data-ids="9"></div><div class="viz" id="vzLC"></div></div>
+    <div class="card k8"><h3><i>10</i>Accuracy of measured dimensions (สมการ 13)</h3><small>Distance Error = (ระยะจากภาพ − ระยะจริง)/ระยะจริง × 100 · เกณฑ์ ±1% · หรือวัดจากภาพในโหมด Dimensions</small>
+     <div class="fl"><label>ระยะจากภาพ <input id="dm1"></label><label>ระยะจริง <input id="dm2"></label></div><div id="dmR"></div><div class="v" data-ids="10"></div><div class="viz" id="vzDM"></div></div>
+   </div></div>
+
+   <!-- ===== 4) SOP ===== -->
+   <div class="pane" id="tabSop"><div id="sopBox"></div></div>
+
+   <!-- ===== 3) รายงาน ===== -->
+   <div class="pane" id="tabReport">
+    <div class="repbar noprint">
+     <button class="btn teal" id="btnPrint"><svg class="ic"><use href="#i-print"/></svg>พิมพ์</button>
+     <button class="btn red" id="btnPdf"><svg class="ic"><use href="#i-pdf"/></svg>บันทึกเป็น PDF</button>
+     <button class="btn amber" id="blSave"><svg class="ic"><use href="#i-star"/></svg>บันทึกผลนี้เป็น Baseline</button>
+     <button class="btn" id="blLoad"><svg class="ic"><use href="#i-open"/></svg>โหลดไฟล์ Baseline</button>
+     <small id="blInfo">ยังไม่มี baseline · ค่าจากแท็บ "วัดจากภาพ" และ "คำนวณ" ถูกใส่ในรายงานให้เอง และแก้ทับได้ · ใส่ "baseline เดิม" (หรือโหลดไฟล์) เพื่อให้ระบบตัดสินผ่าน/ไม่ผ่านรายการที่เทียบ baseline</small>
+    </div>
+    <div class="repscroll"><div id="paper">
+     <h2>รายงานผลการตรวจสอบเครื่องสร้างภาพระบบดิจิทัล</h2>
+     <div class="hdr"><span>หมายเลขวิเคราะห์: <input id="hno" class="wide"></span><span>เครื่อง/ห้อง: <input id="hmc" class="wide"></span><span>วันที่ตรวจ: <input id="hdt" type="date" style="width:140px"></span></div>
+     <div id="overall"></div>
+     <div id="aiRep"></div>
+     <table><thead><tr><th style="width:42%">รายการตรวจสอบ</th><th>ค่ามาตรฐาน</th><th>ผลการตรวจสอบ</th><th>สรุปผลการตรวจสอบ</th></tr></thead><tbody id="rep"></tbody></table>
+     <div>* Baseline คือค่าอ้างอิงที่จะนำไปใช้เปรียบเทียบกับผลการตรวจสอบครั้งต่อไป</div>
+     <div id="attach"></div>
+     <div class="hdr" style="margin-top:22px"><span>ผู้ตรวจสอบ: <input id="hSign" class="wide"></span><span>ผู้รับรอง: <input id="hCert" class="wide"></span></div>
+    </div></div>
+   </div>
+  </section>
+ </div>
+</div>
+
+<div id="toast"></div>
+<div id="modal"><div class="mbox"><h3 id="mT"></h3><div id="mB"></div><input id="mIn" style="display:none;margin:0 18px 14px;width:calc(100% - 36px);padding:8px 10px;font-size:15px"><div class="mbtn"><button class="btn" id="mNo"></button><button class="btn teal" id="mYes"></button></div></div></div>
+<input type="file" id="fileIn" multiple hidden><input type="file" id="jsonIn" accept=".json" hidden>
+
+<script src="qc-core.js"></script>
+<script src="qc-ai.js"></script>
+<script src="codecs.js"></script>
+<script src="dicom.js"></script>
+<script src="viewer.js"></script>
+<script src="charts.js"></script>
+<script src="sop.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
